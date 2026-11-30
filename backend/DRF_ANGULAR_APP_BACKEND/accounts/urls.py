@@ -3,5 +3,6 @@ from accounts import views
 
 
 urlpatterns = [
-    path('api/auth/', views.CustomAuthToken.as_view())
+    path('api/auth/', views.CustomAuthToken.as_view()),
+    path('api/register/', views.UserRegistrationView.as_view(), name='user-registration')
 ]
