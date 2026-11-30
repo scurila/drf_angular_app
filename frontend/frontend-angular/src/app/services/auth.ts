@@ -1,5 +1,6 @@
 import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Injectable } from '@angular/core';
+import { BehaviorSubject } from 'rxjs/internal/BehaviorSubject';
 import { map } from 'rxjs/operators';
 
 
@@ -11,6 +12,9 @@ const httpOptions = {
   providedIn: 'root',
 })
 export class Auth {
+
+  private loggedIn = new BehaviorSubject<boolean>(false);
+
   api_url:string = 'http://localhost:8000/';
 
   constructor(private http: HttpClient) {}
@@ -21,6 +25,7 @@ export class Auth {
         map(user => {
           if (user && user.token) {
             localStorage.setItem('currentUser', JSON.stringify(user));
+            this.loggedIn.next(true);
             console.log('Current user stored in localStorage:', user);
           }
           return user;
@@ -31,7 +36,12 @@ export class Auth {
   logout(){
     localStorage.removeItem('currentUser');
     console.log('User logged out');
+    this.loggedIn.next(false);
   }
+
+  isLoggedIn() {
+    return this.loggedIn.asObservable();
+  } 
 
 
 }
