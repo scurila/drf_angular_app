@@ -1,5 +1,6 @@
 import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Injectable } from '@angular/core';
+import { Observable } from 'rxjs';
 import { BehaviorSubject } from 'rxjs/internal/BehaviorSubject';
 import { map } from 'rxjs/operators';
 
@@ -43,5 +44,9 @@ export class Auth {
     return this.loggedIn.asObservable();
   } 
 
+  regsiterUser(userData:any):Observable<any>{
+    const url = `${this.api_url}accounts/api/register/`;
+    return this.http.post<any>(url, userData);
+  }
 
 }

@@ -32,6 +32,7 @@ export class Login {
       data => {
         console.log('Login successful:', data);
         this.router.navigate(['/']);
+        this.authService.checkLoginStatus()
       }
     );
   }
