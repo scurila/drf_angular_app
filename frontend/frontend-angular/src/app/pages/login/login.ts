@@ -1,6 +1,8 @@
 import { Component } from '@angular/core';
 import { FormControl, FormGroup, ReactiveFormsModule } from '@angular/forms';
-import { RouterLink } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
+import { Auth } from '../../services/auth';
+import { first } from 'rxjs/operators';
 
 @Component({
   selector: 'app-login',
@@ -12,7 +14,7 @@ export class Login {
 
   loginForm!:FormGroup
 
-  constructor(){}
+  constructor(private authService: Auth, private router: Router){}
 
   ngOnInit():void{
     this.loginForm = new FormGroup({
@@ -26,6 +28,11 @@ export class Login {
   }
 
   onSubmit(){
-   
+    this.authService.login(this.f['username'].value, this.f['password'].value).pipe(first()).subscribe(
+      data => {
+        console.log('Login successful:', data);
+        this.router.navigate(['/']);
+      }
+    );
   }
 }
